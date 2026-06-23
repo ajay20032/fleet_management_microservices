@@ -1,0 +1,47 @@
+type Query {
+    booking(id: ID!): Booking
+    bookings(status: BookingStatus): [Booking!]!
+}
+
+type Mutation {
+    createBooking(input: CreateBookingInput!): Booking!
+    updateBookingStatus(id: ID!, status: BookingStatus!): Booking!
+}
+
+type Vehicle {
+    id: ID!
+    plateNumber: String!
+    type: String!
+    driverName: String
+}
+
+type Slot {
+    id: ID!
+    yardName: String!
+    slotNumber: String!
+    status: String!
+}
+
+type Booking {
+    id: ID!
+    vehicle: Vehicle!
+    slot: Slot!
+    status: BookingStatus!
+    scheduledTime: String
+    createdAt: String!
+    updatedAt: String!
+}
+
+enum BookingStatus {
+    PENDING
+    CONFIRMED
+    CHECKED_IN
+    CHECKED_OUT
+    CANCELLED
+}
+
+input CreateBookingInput {
+    vehicleId: ID!
+    slotId: ID!
+    scheduledTime: String
+}
